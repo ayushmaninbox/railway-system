@@ -69,6 +69,9 @@ if [ -n "$JAVAFX_HOME" ]; then
              --module-path "$JAVAFX_HOME/lib" \
              --add-modules javafx.controls \
              -d bin $GUI_SOURCES || { echo "GUI compilation failed."; exit 1; }
+        # Copy resources (CSS) to classpath so JavaFX can load them
+        mkdir -p bin/gui
+        cp -f src/gui/*.css bin/gui/ 2>/dev/null || true
     fi
 else
     echo ""

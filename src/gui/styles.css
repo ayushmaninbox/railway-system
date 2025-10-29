@@ -1,0 +1,142 @@
+/* Modern, minimal JavaFX theme */
+
+/* Colors */
+.root {
+  -fx-font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", Arial,
+    sans-serif;
+  -fx-base: #f7f9fb;
+  -fx-background: #f7f9fb;
+  -fx-control-inner-background: white;
+  -fx-accent: #2563eb; /* blue-600 */
+  -fx-focus-color: #2563eb;
+  -fx-faint-focus-color: rgba(37, 99, 235, 0.15);
+}
+
+.app-header {
+  -fx-padding: 16 20;
+  -fx-background-color: linear-gradient(to bottom, #ffffff, #f3f6fb);
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+  -fx-font-size: 22px;
+  -fx-font-weight: 700;
+  -fx-text-fill: #111827;
+}
+
+.status-bar {
+  -fx-padding: 10 16;
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 1 0 0 0;
+  -fx-text-fill: #374151;
+}
+
+.content {
+  -fx-padding: 16;
+  -fx-spacing: 12;
+}
+
+.card {
+  -fx-background-color: #ffffff;
+  -fx-background-radius: 10;
+  -fx-padding: 16;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 10, 0.2, 0, 2);
+}
+
+.section-title {
+  -fx-font-size: 14px;
+  -fx-font-weight: 700;
+  -fx-text-fill: #111827;
+}
+
+/* Inputs */
+.text-field,
+.password-field,
+.text-area,
+.combo-box {
+  -fx-background-radius: 8;
+  -fx-background-insets: 0;
+  -fx-padding: 10 12;
+  -fx-border-color: #e5e7eb;
+  -fx-border-radius: 8;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box:focused {
+  -fx-border-color: #2563eb;
+  -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.15), 8, 0.2, 0, 2);
+}
+
+/* Buttons */
+.button {
+  -fx-background-color: #111827;
+  -fx-text-fill: white;
+  -fx-background-radius: 8;
+  -fx-padding: 10 14;
+}
+
+.button:hover {
+  -fx-opacity: 0.95;
+}
+.button:pressed {
+  -fx-opacity: 0.9;
+}
+
+.button-primary {
+  -fx-background-color: #2563eb;
+}
+
+.button-ghost {
+  -fx-background-color: transparent;
+  -fx-text-fill: #111827;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 1;
+  -fx-border-radius: 8;
+}
+
+/* Tabs */
+.tab-pane > .tab-header-area {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e5e7eb;
+  -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane .tab {
+  -fx-background-radius: 8 8 0 0;
+  -fx-padding: 8 12;
+}
+
+.tab-pane .tab:selected {
+  -fx-background-color: #eef2ff; /* indigo-50 */
+}
+
+/* Tables */
+.table-view {
+  -fx-background-color: transparent;
+  -fx-background-radius: 10;
+}
+
+.table-view .column-header-background {
+  -fx-background-color: #f3f4f6;
+  -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .table-row-cell:odd {
+  -fx-background-color: #fafafa;
+}
+.table-view .table-row-cell:even {
+  -fx-background-color: #ffffff;
+}
+.table-view .table-row-cell:selected {
+  -fx-background-color: #dbeafe;
+}
+
+/* Grid spacing */
+.form-grid {
+  -fx-hgap: 12;
+  -fx-vgap: 12;
+}

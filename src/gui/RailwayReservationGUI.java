@@ -53,18 +53,28 @@ public class RailwayReservationGUI extends Application {
 
             // Top: Header
             VBox header = createHeader();
+            header.getStyleClass().add("app-header");
             root.setTop(header);
 
             // Center: Main content with tabs
             TabPane tabPane = createTabPane();
+            tabPane.getStyleClass().add("content");
+            tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
             root.setCenter(tabPane);
 
             // Bottom: Status bar
             statusLabel = new Label("Ready");
-            statusLabel.setPadding(new Insets(10));
+            statusLabel.getStyleClass().add("status-bar");
             root.setBottom(statusLabel);
 
             Scene scene = new Scene(root, 1000, 700);
+            try {
+                String css = getClass().getResource("styles.css") != null
+                        ? getClass().getResource("styles.css").toExternalForm()
+                        : new java.io.File("src/gui/styles.css").toURI().toString();
+                scene.getStylesheets().add(css);
+            } catch (Exception ignore) {
+            }
             primaryStage.setScene(scene);
             primaryStage.show();
 
@@ -78,10 +88,9 @@ public class RailwayReservationGUI extends Application {
 
     private VBox createHeader() {
         Label title = new Label("Railway Reservation System");
-        title.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        title.getStyleClass().add("app-title");
         VBox header = new VBox(10, title);
         header.setAlignment(Pos.CENTER);
-        header.setPadding(new Insets(15));
         return header;
     }
 
@@ -99,8 +108,7 @@ public class RailwayReservationGUI extends Application {
 
     private VBox createManageTrainsPane() {
         GridPane form = new GridPane();
-        form.setHgap(10);
-        form.setVgap(10);
+        form.getStyleClass().add("form-grid");
         form.setPadding(new Insets(15));
 
         TextField trainId = new TextField();
@@ -124,6 +132,7 @@ public class RailwayReservationGUI extends Application {
         form.add(ticketPrice, 1, 5);
 
         Button addTrainBtn = new Button("Add/Update Train");
+        addTrainBtn.getStyleClass().add("button-primary");
         addTrainBtn.setOnAction(e -> {
             try {
                 int id = Integer.parseInt(trainId.getText());
@@ -154,6 +163,7 @@ public class RailwayReservationGUI extends Application {
         });
 
         VBox pane = new VBox(10, form, addTrainBtn);
+        pane.getStyleClass().add("card");
         pane.setPadding(new Insets(15));
         return pane;
     }
@@ -194,17 +204,18 @@ public class RailwayReservationGUI extends Application {
         trainTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         Button refreshBtn = new Button("Refresh Trains");
+        refreshBtn.getStyleClass().add("button-ghost");
         refreshBtn.setOnAction(e -> updateTrainTable());
 
         VBox pane = new VBox(10, trainTable, refreshBtn);
+        pane.getStyleClass().add("card");
         pane.setPadding(new Insets(15));
         return pane;
     }
 
     private VBox createBookingPane() {
         GridPane form = new GridPane();
-        form.setHgap(10);
-        form.setVgap(10);
+        form.getStyleClass().add("form-grid");
         form.setPadding(new Insets(15));
 
         // Passenger Details
@@ -212,11 +223,17 @@ public class RailwayReservationGUI extends Application {
         passengerLabel.setStyle("-fx-font-weight: bold;");
 
         passengerIdField = new TextField();
+        passengerIdField.setPromptText("e.g. 1001");
         passengerNameField = new TextField();
+        passengerNameField.setPromptText("Full name");
         passengerAgeField = new TextField();
+        passengerAgeField.setPromptText("Age");
         passengerEmailField = new TextField();
+        passengerEmailField.setPromptText("name@example.com");
         passengerPhoneField = new TextField();
+        passengerPhoneField.setPromptText("Phone number");
         passengerBalanceField = new TextField();
+        passengerBalanceField.setPromptText("Balance (INR)");
 
         form.add(passengerLabel, 0, 0, 2, 1);
         form.add(new Label("Passenger ID:"), 0, 1);
@@ -237,7 +254,9 @@ public class RailwayReservationGUI extends Application {
         bookingLabel.setStyle("-fx-font-weight: bold;");
 
         trainIdField = new TextField();
+        trainIdField.setPromptText("Train ID");
         ticketCountField = new TextField();
+        ticketCountField.setPromptText("Tickets");
 
         form.add(bookingLabel, 0, 7, 2, 1);
         form.add(new Label("Train ID:"), 0, 8);
@@ -247,16 +266,18 @@ public class RailwayReservationGUI extends Application {
 
         // Buttons
         Button addPassengerBtn = new Button("Add/Update Passenger");
+        addPassengerBtn.getStyleClass().add("button-ghost");
         addPassengerBtn.setOnAction(e -> addPassenger());
 
         Button bookTicketBtn = new Button("Book Ticket");
-        bookTicketBtn.setStyle("-fx-font-size: 14px; -fx-padding: 10px;");
+        bookTicketBtn.getStyleClass().add("button-primary");
         bookTicketBtn.setOnAction(e -> bookTicket());
 
         HBox buttonBox = new HBox(10, addPassengerBtn, bookTicketBtn);
         buttonBox.setPadding(new Insets(15));
 
         VBox pane = new VBox(10, form, buttonBox);
+        pane.getStyleClass().add("card");
         return pane;
     }
 
@@ -296,9 +317,11 @@ public class RailwayReservationGUI extends Application {
         bookingTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         Button refreshBtn = new Button("Refresh History");
+        refreshBtn.getStyleClass().add("button-ghost");
         refreshBtn.setOnAction(e -> updateBookingHistory());
 
         VBox pane = new VBox(10, bookingTable, refreshBtn);
+        pane.getStyleClass().add("card");
         pane.setPadding(new Insets(15));
         return pane;
     }
