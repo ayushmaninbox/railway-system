@@ -1,0 +1,50 @@
+# Compiled classes
+bin/
+
+# Database files
+railway_reservation.db
+*.db
+
+# Generated serialization files
+bookings.ser
+*.ser
+
+# Generated text files
+booking_history.txt
+passengers.dat
+*.txt
+*.dat
+
+# Environment variables (contains passwords)
+.env
+env.sh
+
+# Keep template file
+!env.example.sh
+
+# JavaFX SDK (large, user should download separately)
+javafx-sdk-*/
+openjfx-*.zip
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
